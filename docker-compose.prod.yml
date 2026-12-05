@@ -3,6 +3,7 @@ name: mattermost_prod
 services:
   db-postgres:
     image: postgres:15-alpine
+    platform: linux/amd64
     container_name: mattermost-postgres
     environment:
       - POSTGRES_USER=mmuser
@@ -20,6 +21,7 @@ services:
 
   mattermost:
     image: mattermost/mattermost-team-edition:12.0.1
+    platform: linux/amd64
     container_name: mattermost
     ports:
       - "8065:8065"
