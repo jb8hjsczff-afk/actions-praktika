@@ -5,6 +5,8 @@ services:
     image: postgres:15-alpine
     platform: linux/amd64
     container_name: mattermost-postgres
+    ports:
+      - "5433:5432"
     environment:
       - POSTGRES_USER=mmuser
       - POSTGRES_PASSWORD=${DB_POSTGRES_PASSWORD}
